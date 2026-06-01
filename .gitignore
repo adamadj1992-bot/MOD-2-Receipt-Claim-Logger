@@ -1,6 +1,7 @@
 .gradle/
 .idea/
 .kotlin/
+.DS_Store
 build/
 local.properties
 captures/
@@ -8,4 +9,3 @@ captures/
 *.apk
 *.aab
 app/build/
-
