@@ -79,7 +79,12 @@ class MainActivity : Activity() {
 
         val container = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(18), dp(20), dp(28))
+            setPadding(
+                dp(20),
+                dp(18) + systemDimension("status_bar_height"),
+                dp(20),
+                dp(28) + systemDimension("navigation_bar_height")
+            )
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
@@ -281,7 +286,7 @@ class MainActivity : Activity() {
             hint = "0.00"
             inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
             setSingleLine(true)
-            selectAllOnFocus()
+            setSelectAllOnFocus(true)
             setPadding(dp(4), dp(10), dp(4), dp(10))
         }
 
@@ -419,6 +424,11 @@ class MainActivity : Activity() {
 
     private fun dp(value: Int): Int {
         return (value * resources.displayMetrics.density).toInt()
+    }
+
+    private fun systemDimension(resourceName: String): Int {
+        val resourceId = resources.getIdentifier(resourceName, "dimen", "android")
+        return if (resourceId > 0) resources.getDimensionPixelSize(resourceId) else 0
     }
 
     companion object {
